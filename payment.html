@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payment Plans - Makha Safari</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f5f5f5;
+            padding-top: 80px;
+        }
+        .pricing-card {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .pricing-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .pricing-card.featured {
+            border-color: #667eea;
+            background: #f9f9ff;
+            transform: scale(1.05);
+        }
+        .price {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+        .features {
+            text-align: left;
+            margin: 20px 0;
+        }
+        .features li {
+            padding: 8px 0;
+        }
+        .btn-pay {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .btn-pay:hover {
+            background: #764ba2;
+            color: white;
+        }
+        .nav-buttons {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav-buttons">
+    <a href="index.html" class="btn btn-light">⬅ Home</a>
+</div>
+
+<div class="container">
+    <h1 class="text-center mb-5">🎒 Safari Tour Packages</h1>
+    
+    <div class="info-box">
+        <strong>💡 Choose Your Package:</strong> Select the perfect safari package for your adventure. Payment secures your spot and includes booking confirmation.
+    </div>
+    
+    <div class="row">
+        <!-- BUDGET PACKAGE -->
+        <div class="col-md-4">
+            <div class="pricing-card">
+                <h3>🏕️ Budget Safari</h3>
+                <p class="text-muted">Perfect for budget travelers</p>
+                <div class="price">$15.00</div>
+                <p><strong>3 Days</strong></p>
+                
+                <ul class="features">
+                    <li>✓ 2-3 Attractions</li>
+                    <li>✓ Basic Accommodations</li>
+                    <li>✓ All Meals Included</li>
+                    <li>✓ Professional Guide</li>
+                    <li>✓ Game Drive 4x4</li>
+                </ul>
+                
+                <form action="process_payment.php" method="POST">
+                    <input type="hidden" name="package" value="budget">
+                    <input type="hidden" name="price" value="1500">
+                    <button type="submit" class="btn-pay">💳 Pay Now</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- STANDARD PACKAGE -->
+        <div class="col-md-4">
+            <div class="pricing-card featured">
+                <span style="background: #667eea; color: white; padding: 5px 10px; border-radius: 5px; font-size: 12px;">⭐ POPULAR</span>
+                <h3>🏨 Standard Safari</h3>
+                <p class="text-muted">Most popular choice</p>
+                <div class="price">$30.00</div>
+                <p><strong>5 Days</strong></p>
+                
+                <ul class="features">
+                    <li>✓ 4-5 Attractions</li>
+                    <li>✓ Comfortable Accommodations</li>
+                    <li>✓ All Meals & Drinks</li>
+                    <li>✓ Expert Guide</li>
+                    <li>✓ Game Drive 4x4</li>
+                    <li>✓ Wildlife Photography</li>
+                </ul>
+                
+                <form action="process_payment.php" method="POST">
+                    <input type="hidden" name="package" value="standard">
+                    <input type="hidden" name="price" value="3000">
+                    <button type="submit" class="btn-pay">💳 Pay Now</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- PREMIUM PACKAGE -->
+        <div class="col-md-4">
+            <div class="pricing-card">
+                <h3>🏰 Premium Safari</h3>
+                <p class="text-muted">Luxury all-inclusive</p>
+                <div class="price">$50.00</div>
+                <p><strong>7 Days</strong></p>
+                
+                <ul class="features">
+                    <li>✓ 7+ Attractions</li>
+                    <li>✓ Luxury Lodges</li>
+                    <li>✓ Gourmet Meals</li>
+                    <li>✓ Private Guide</li>
+                    <li>✓ Premium Game Drive</li>
+                    <li>✓ Helicopter Tour</li>
+                    <li>✓ Spa Services</li>
+                </ul>
+                
+                <form action="process_payment.php" method="POST">
+                    <input type="hidden" name="package" value="premium">
+                    <input type="hidden" name="price" value="5000">
+                    <button type="submit" class="btn-pay">💳 Pay Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="info-box" style="margin-top: 40px;">
+        <strong>ℹ️ Payment Information:</strong> This is a demo integration. To enable real payments:
+        <ul>
+            <li>1. Sign up for a Stripe account at <strong>stripe.com</strong></li>
+            <li>2. Get your API keys from the dashboard</li>
+            <li>3. Replace the keys in <code>payment_config.php</code></li>
+            <li>4. Install Stripe PHP library: <code>composer require stripe/stripe-php</code></li>
+        </ul>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
